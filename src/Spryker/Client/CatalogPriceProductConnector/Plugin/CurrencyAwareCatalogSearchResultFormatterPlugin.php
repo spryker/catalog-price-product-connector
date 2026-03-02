@@ -29,9 +29,6 @@ class CurrencyAwareCatalogSearchResultFormatterPlugin extends AbstractElasticsea
      */
     protected $rawCatalogSearchResultFormatterPlugin;
 
-    /**
-     * @param \Spryker\Client\Search\Dependency\Plugin\ResultFormatterPluginInterface $rawCatalogSearchResultFormatterPlugin
-     */
     public function __construct(ResultFormatterPluginInterface $rawCatalogSearchResultFormatterPlugin)
     {
         $this->rawCatalogSearchResultFormatterPlugin = $rawCatalogSearchResultFormatterPlugin;
@@ -62,13 +59,6 @@ class CurrencyAwareCatalogSearchResultFormatterPlugin extends AbstractElasticsea
         return $result;
     }
 
-    /**
-     * @param int $idProductAbstract
-     * @param \Spryker\Client\CatalogPriceProductConnector\Dependency\CatalogPriceProductConnectorToPriceProductClientInterface $priceProductClient
-     * @param \Spryker\Client\CatalogPriceProductConnector\Dependency\CatalogPriceProductConnectorToPriceProductStorageClientInterface $priceProductStorageClient
-     *
-     * @return \Generated\Shared\Transfer\CurrentProductPriceTransfer
-     */
     protected function getPriceProductAbstractTransfers(
         int $idProductAbstract,
         CatalogPriceProductConnectorToPriceProductClientInterface $priceProductClient,
@@ -105,9 +95,6 @@ class CurrencyAwareCatalogSearchResultFormatterPlugin extends AbstractElasticsea
         return $result;
     }
 
-    /**
-     * @return bool
-     */
     protected function isPriceProductDimensionEnabled(): bool
     {
         return defined('\Spryker\Shared\PriceProduct\PriceProductConstants::PRICE_DIMENSION_DEFAULT');

@@ -45,11 +45,6 @@ class ProductPriceSearchHttpQueryExpanderPlugin extends AbstractPlugin implement
         return $this->addPriceModeFilter($searchQuery);
     }
 
-    /**
-     * @param \Spryker\Client\SearchExtension\Dependency\Plugin\QueryInterface $searchQuery
-     *
-     * @return \Spryker\Client\SearchExtension\Dependency\Plugin\QueryInterface
-     */
     protected function addCurrencyFilter(QueryInterface $searchQuery): QueryInterface
     {
         $currency = $this->getFactory()->getCurrencyClient()->getCurrent()->getCode();
@@ -63,11 +58,6 @@ class ProductPriceSearchHttpQueryExpanderPlugin extends AbstractPlugin implement
         return $searchQuery;
     }
 
-    /**
-     * @param \Spryker\Client\SearchExtension\Dependency\Plugin\QueryInterface $searchQuery
-     *
-     * @return \Spryker\Client\SearchExtension\Dependency\Plugin\QueryInterface
-     */
     protected function addPriceModeFilter(QueryInterface $searchQuery): QueryInterface
     {
         $priceMode = $this->getFactory()->getPriceClient()->getCurrentPriceMode();

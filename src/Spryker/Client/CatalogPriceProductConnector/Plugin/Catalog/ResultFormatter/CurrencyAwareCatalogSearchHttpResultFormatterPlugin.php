@@ -36,9 +36,6 @@ class CurrencyAwareCatalogSearchHttpResultFormatterPlugin extends AbstractPlugin
      */
     protected array $productPriceTransfersByIdAbstractProduct = [];
 
-    /**
-     * @param \Spryker\Client\SearchExtension\Dependency\Plugin\ResultFormatterPluginInterface $productResultFormatterPlugin
-     */
     public function __construct(ResultFormatterPluginInterface $productResultFormatterPlugin)
     {
         $this->productResultFormatterPlugin = $productResultFormatterPlugin;
@@ -64,9 +61,6 @@ class CurrencyAwareCatalogSearchHttpResultFormatterPlugin extends AbstractPlugin
         return $this->formatSearchResultWithPriceDimensions($searchResult);
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->productResultFormatterPlugin->getName();
@@ -84,9 +78,6 @@ class CurrencyAwareCatalogSearchHttpResultFormatterPlugin extends AbstractPlugin
         return static::GROUP_NAME;
     }
 
-    /**
-     * @return bool
-     */
     protected function isPriceProductDimensionEnabled(): bool
     {
         return defined('\Spryker\Shared\PriceProduct\PriceProductConstants::PRICE_DIMENSION_DEFAULT');
@@ -143,13 +134,6 @@ class CurrencyAwareCatalogSearchHttpResultFormatterPlugin extends AbstractPlugin
         return $products;
     }
 
-    /**
-     * @param int $idProductAbstract
-     * @param \Spryker\Client\CatalogPriceProductConnector\Dependency\CatalogPriceProductConnectorToPriceProductClientInterface $priceProductClient
-     * @param \Spryker\Client\CatalogPriceProductConnector\Dependency\CatalogPriceProductConnectorToPriceProductStorageClientInterface $priceProductStorageClient
-     *
-     * @return \Generated\Shared\Transfer\CurrentProductPriceTransfer
-     */
     protected function getPriceProductAbstractTransfers(
         int $idProductAbstract,
         CatalogPriceProductConnectorToPriceProductClientInterface $priceProductClient,

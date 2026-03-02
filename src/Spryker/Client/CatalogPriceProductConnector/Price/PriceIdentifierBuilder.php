@@ -43,11 +43,6 @@ class PriceIdentifierBuilder implements PriceIdentifierBuilderInterface
      */
     protected static $currentPriceMode;
 
-    /**
-     * @param \Spryker\Client\CatalogPriceProductConnector\Dependency\CatalogPriceProductConnectorToCurrencyClientInterface $currencyClient
-     * @param \Spryker\Client\CatalogPriceProductConnector\Dependency\CatalogPriceProductConnectorToPriceClientInterface $priceClient
-     * @param \Spryker\Client\CatalogPriceProductConnector\Dependency\CatalogPriceProductConnectorToPriceProductClientInterface $priceProductClient
-     */
     public function __construct(
         CatalogPriceProductConnectorToCurrencyClientInterface $currencyClient,
         CatalogPriceProductConnectorToPriceClientInterface $priceClient,
@@ -70,9 +65,6 @@ class PriceIdentifierBuilder implements PriceIdentifierBuilderInterface
         return $this->buildIdentifierFor($priceType, $currencyIsoCode, $priceMode);
     }
 
-    /**
-     * @return string
-     */
     protected function getPriceTypeDefaultName(): string
     {
         if (!static::$priceTypeDefaultName) {
@@ -82,9 +74,6 @@ class PriceIdentifierBuilder implements PriceIdentifierBuilderInterface
         return static::$priceTypeDefaultName;
     }
 
-    /**
-     * @return string
-     */
     protected function getCurrencyIsoCode(): string
     {
         if (!static::$currencyIsoCode) {
@@ -94,9 +83,6 @@ class PriceIdentifierBuilder implements PriceIdentifierBuilderInterface
         return static::$currencyIsoCode;
     }
 
-    /**
-     * @return string
-     */
     protected function getCurrentPriceMode(): string
     {
         if (!static::$currentPriceMode) {
