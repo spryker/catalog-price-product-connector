@@ -7,6 +7,8 @@
 
 namespace Spryker\Client\CatalogPriceProductConnector;
 
+use Spryker\Client\CatalogPriceProductConnector\Expander\CurrentProductPriceExpander;
+use Spryker\Client\CatalogPriceProductConnector\Expander\CurrentProductPriceExpanderInterface;
 use Spryker\Client\CatalogPriceProductConnector\Price\PriceIdentifierBuilder;
 use Spryker\Client\Kernel\AbstractFactory;
 
@@ -54,5 +56,13 @@ class CatalogPriceProductConnectorFactory extends AbstractFactory
     public function getCurrencyClient()
     {
         return $this->getProvidedDependency(CatalogPriceProductConnectorDependencyProvider::CLIENT_CURRENCY);
+    }
+
+    public function createCurrentProductPriceExpander(): CurrentProductPriceExpanderInterface
+    {
+        return new CurrentProductPriceExpander(
+            $this->getPriceProductClient(),
+            $this->getPriceProductStorageClient(),
+        );
     }
 }
